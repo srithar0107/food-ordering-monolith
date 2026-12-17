@@ -58,7 +58,7 @@ def init_db():
         count = db.execute("SELECT COUNT(*) FROM restaurants").fetchone()[0]
         if count == 0:
             db.executemany("INSERT INTO restaurants(name, location) VALUES (?, ?)", [
-                ("Campus Cafe", "Karunya Campus"),
+                ("Karunya Food Court", "Karunya Campus"),
                 ("Spice Garden", "Coimbatore"),
                 ("Green Bowl", "Coimbatore")
             ])
