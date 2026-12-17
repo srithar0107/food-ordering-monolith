@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }} | Foodie{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('orders') }}">← My orders</a>
+<h1>Order #{{ order.id }}</h1>
+<p class="muted">Placed by {{ order.customer }} · {{ order.created_at }}</p>
+<div class="panel">
+  <h2>Order items</h2>
+  {% for item in items %}
+  <div class="line-item"><span>{{ item.item_name }} × {{ item.quantity }}</span><span>₹{{ "%.2f"|format(item.unit_price * item.quantity) }}</span></div>
+  {% endfor %}
+  <p class="total">Total: ₹{{ "%.2f"|format(order.total) }}</p>
+</div>
+<div class="two-col">
+  <section class="panel">
+    <h2>Payment Management</h2>
+    <p>Status: <strong>{{ order.payment_status }}</strong></p>
+    {% if order.payment_status == "Pending" %}
+    <form method="post" action="{{ url_for('pay_order', order_id=order.id) }}">
+      <button class="button" type="submit">Mark demo payment as paid</button>
+    </form>
+    {% endif %}
+    <p class="hint">Simulation only. No real payment is processed.</p>
+  </section>
+  <section class="panel">
+    <h2>Order Tracking & Delivery</h2>
+    <p>Status: <strong>{{ order.status }}</strong></p>
+    <p>Delivery partner: {{ order.delivery_partner }}</p>
+    <form method="post" action="{{ url_for('update_tracking', order_id=order.id) }}">
+      <label>Update status</label>
+      <select name="status">
+        {% for status in ["Placed", "Preparing", "Out for delivery", "Delivered"] %}
+        <option value="{{ status }}" {% if status == order.status %}selected{% endif %}>{{ status }}</option>
+        {% endfor %}
+      </select>
+      <button class="button" type="submit">Update tracking</button>
+    </form>
+    <p class="hint">Status and partner assignment are simulated for the activity.</p>
+  </section>
+</div>
+{% endblock %}

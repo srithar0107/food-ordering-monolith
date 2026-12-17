@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Restaurants | Foodie{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">ONLINE FOOD ORDERING SYSTEM</p>
+  <h1>Good food, just a few clicks away.</h1>
+  <p>Browse restaurants, choose food, place an order and track its progress.</p>
+  {% if not session.get('user_id') %}<a class="button" href="{{ url_for('register') }}">Register to order</a>{% endif %}
+</section>
+<h2>Explore restaurants</h2>
+<div class="cards">
+  {% for restaurant in restaurants %}
+  <article class="card">
+    <div class="food-icon">🍛</div>
+    <h3>{{ restaurant.name }}</h3>
+    <p>{{ restaurant.location }}</p>
+    <a class="button" href="{{ url_for('restaurant_menu', restaurant_id=restaurant.id) }}">View menu</a>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}
